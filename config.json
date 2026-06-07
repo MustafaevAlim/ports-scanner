@@ -1,0 +1,49 @@
+{
+  "targets": [
+    "192.168.1.10"
+  ],
+  "masscan": {
+    "binary": "masscan",
+    "ports": "21,22,25,53,80,110,143,443,587,993,995,3306,3389,5432,6379,8080,8443",
+    "rate": 1000,
+    "wait_seconds": 3,
+    "interface": "",
+    "extra_args": []
+  },
+  "banner": {
+    "enabled": true,
+    "concurrency": 32,
+    "timeout_seconds": 4,
+    "read_limit_bytes": 2048,
+    "tls_port_heuristics": true
+  },
+  "storage": {
+    "path": "data/findings.json"
+  },
+  "notifications": {
+    "telegram": {
+      "enabled": false,
+      "bot_token": "",
+      "chat_id": ""
+    },
+    "email": {
+      "enabled": false,
+      "smtp_host": "smtp.example.com",
+      "smtp_port": 587,
+      "username": "scanner@example.com",
+      "password": "change-me",
+      "from": "scanner@example.com",
+      "recipients": [
+        "owner@example.com"
+      ]
+    }
+  },
+  "schedule": {
+    "enabled": false,
+    "interval": "1h"
+  },
+  "metadata": {
+    "owner": "authorized-security-team",
+    "note": "replace targets with your authorized ranges before launch"
+  }
+}
